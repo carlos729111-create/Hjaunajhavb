@@ -20,7 +20,7 @@ function carregar(pronto,fim){
   const i=setInterval(()=>{ const ok=pronto()&&Date.now()-t0>1200; p=ok?100:Math.min(95,p+(95-p)*.04); g('tlB').style.width=p+'%'; g('tlT').textContent='Carregando... '+Math.round(p)+'%'; if(ok){ clearInterval(i); setTimeout(fim,250); } },100);
 }
 const mapa=()=>{ const l=g('mpLoad'); return l&&l.style.display==='none'&&window.__rig; };
-function joga(c){ window.__conta=c; carregar(mapa,()=>{ tl.style.display='none'; window.__online(); }); }
+function joga(c){ window.__conta=c; const ini=Date.now(); carregar(()=>mapa()||Date.now()-ini>20000,()=>{ tl.style.display='none'; window.__online(); }); }
 window.__login=()=>{ try{ localStorage.removeItem('trixConta'); }catch(e){} window.__conta=null; tl.style.display='flex'; mostra('tlL'); };
 let paginaOk=false; addEventListener('load',()=>paginaOk=true);
 carregar(()=>paginaOk,()=>mostra('tlI'));
@@ -1836,7 +1836,7 @@ return {draw:api.draw,setHour:api.setHour,solids,lakeEdge,lakeR,R2,roads,WORLD,H
 #gtaHud .gb{width:118px;height:10px;margin:5px 0 0 auto;background:#000;border:1.5px solid #000;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #fff6}
 #gtaHud .gb i{display:block;height:100%;background:#d4202a;transition:width .2s}
 </style>
-<button id="mapaBtn" aria-label="Horário"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+<button id="mapaBtn" aria-label="Horário" style="display:none!important"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
 <div id="mapaMenu"><div class="mcx"><h3>horário</h3>
  <button data-h="0" class="on">dia</button><button data-h="1">pôr do sol</button><button data-h="2">noite</button>
  <button id="mapaFecha">fechar</button></div></div>
@@ -1994,7 +1994,7 @@ document.querySelectorAll('#mapaMenu [data-h]').forEach(b=>b.onclick=()=>{ if(!C
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
     await new Promise(r=>setTimeout(r,40));
     reset(); CID=CIDADE_FACTORY(gl); window.CIDADE=CID; reset();
-    mkGrid(); montaRadar(); scene.fog=null; luz(0); nasceCidade();
+    mkGrid(); montaRadar(); scene.fog=null; hora=1; CID.setHour(1); reset(); luz(1); nasceCidade();
   }catch(e){
     console.error(e); CID=null; PISTA_OBJS.forEach(o=>scene.add(o)); mapaAtual='pista'; x=4.2; d=0; mx=5.5; md=3; rumo=rumoMoto=rumoCam=0;
     aviso('não deu pra montar a cidade: '+e.message);
