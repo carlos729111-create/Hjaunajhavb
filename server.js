@@ -1,6 +1,8 @@
 const http=require('http'),fs=require('fs'),zlib=require('zlib'),path=require('path'),crypto=require('crypto');
 const {WebSocketServer}=require('ws');
-const html=fs.readFileSync(path.join(__dirname,'public','index.html')), gz=zlib.gzipSync(html);
+const PAGINA=['public/index.html','index.html'].map(f=>path.join(__dirname,f)).find(f=>fs.existsSync(f));
+if(!PAGINA){ console.error('FALTA O index.html: envie ele para o GitHub'); process.exit(1); }
+const html=fs.readFileSync(PAGINA), gz=zlib.gzipSync(html);
 const URLBD=process.env.DATABASE_URL, SEGREDO=process.env.SEGREDO||URLBD||crypto.randomBytes(32).toString('hex');
 let pool=null; const ARQ=path.join(__dirname,'contas.json'); let local={};
 if(URLBD){ const {Pool}=require('pg'); pool=new Pool({connectionString:URLBD,ssl:{rejectUnauthorized:false}}); pool.on('error',e=>console.error(e.message)); }
