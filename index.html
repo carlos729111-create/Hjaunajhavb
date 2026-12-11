@@ -277,6 +277,7 @@ for(const mt of [matMuro,matMuroT,matCalc,matCurbT]){ mt.polygonOffset=true; mt.
 const k={esq:0,dir:0,ace:0,fre:0,cor:0,grau:0,re:0};
 for(const id in k){
   const b=document.getElementById(id);
+  if(!b) continue;   // o botão RÉ é criado depois
   b.addEventListener('pointerdown',e=>{e.preventDefault(); k[id]=1;});
   for(const ev of ['pointerup','pointercancel','pointerleave']) b.addEventListener(ev,()=>k[id]=0);
   b.addEventListener('contextmenu',e=>e.preventDefault());
